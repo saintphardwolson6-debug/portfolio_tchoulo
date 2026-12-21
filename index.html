@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio de Tchoulo, développeur web passionné par la création d'expériences numériques modernes.">
+  <meta name="theme-color" content="#000000">
+  <title>Tchoulo — Développeur Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: rgba(18,18,18, .78);
+      --surface-strong: #111111;
+      --text: #f4f4f4;
+      --muted: #a6a6a6;
+      --line: rgba(180,180,180, .15);
+      --purple: #e8ff2a;
+      --cyan: #e8ff2a;
+      --glow: rgba(139, 92, 246, .24);
+      --radius: 22px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      min-width: 320px;
+      background:
+        radial-gradient(ellipse at 12% 12%, rgba(111, 65, 220, .14), transparent 35%),
+        radial-gradient(ellipse at 88% 34%, rgba(34, 211, 238, .08), transparent 32%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      opacity: .18;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, black, transparent 80%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .section { padding: 105px 0; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; color: var(--cyan);
+      font: 700 .76rem "Space Grotesk", sans-serif; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--cyan); }
+    h1, h2, h3, .logo { font-family: "Space Grotesk", sans-serif; }
+    .section-heading { max-width: 650px; margin-bottom: 42px; }
+    .section-heading h2 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.12; margin: 14px 0; letter-spacing: -.045em; }
+    .section-heading p { color: var(--muted); }
+    .gradient-text {
+      background: linear-gradient(100deg, #f6ff9e 5%, var(--purple) 48%, var(--cyan) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    /* Navigation */
+    .site-header {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      background: rgba(8, 10, 18, .72); backdrop-filter: blur(18px);
+      border-bottom: 1px solid transparent; transition: border-color .25s, background .25s;
+    }
+    .site-header.scrolled { border-color: var(--line); background: rgba(8, 10, 18, .92); }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 1.22rem; font-weight: 700; letter-spacing: -.06em; }
+    .logo span { color: var(--purple); }
+    .nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: .88rem; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-cta {
+      padding: 10px 17px; border: 1px solid rgba(232,255,42,.55); border-radius: 999px;
+      color: #f6ff9e !important; background: rgba(232,255,42,.09);
+    }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 12px; padding: 9px 11px; }
+
+    /* Buttons and shared surfaces */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      border: 1px solid transparent; border-radius: 999px; padding: 13px 20px;
+      font-weight: 700; font-size: .9rem; transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { color: #000000; background: linear-gradient(100deg, #e8ff2a, #e8ff2a); box-shadow: 0 8px 30px var(--glow); }
+    .btn-secondary { border-color: var(--line); background: rgba(255,255,255,.035); color: var(--text); }
+    .btn-secondary:hover { border-color: rgba(232,255,42,.5); }
+    .glass {
+      background: linear-gradient(145deg, rgba(23,27,45,.86), rgba(13,16,28,.72));
+      border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: 0 20px 70px rgba(0,0,0,.18);
+    }
+
+    /* Hero */
+    .hero { min-height: 760px; display: grid; align-items: center; padding: 145px 0 90px; position: relative; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 58px; align-items: center; }
+    .availability {
+      display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px;
+      border: 1px solid var(--line); border-radius: 999px; color: #c5c9d8; font-size: .78rem;
+      background: rgba(255,255,255,.025); margin-bottom: 25px;
+    }
+    .pulse { width: 8px; height: 8px; border-radius: 50%; background: #5ee6a8; box-shadow: 0 0 0 5px rgba(94,230,168,.1); }
+    .hero h1 { font-size: clamp(3.4rem, 8vw, 6.5rem); line-height: .99; letter-spacing: -.075em; max-width: 700px; }
+    .hero h1 .line { display: block; }
+    .hero-copy { color: var(--muted); font-size: 1.05rem; max-width: 560px; margin: 25px 0 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .social-proof { display: flex; align-items: center; gap: 16px; margin-top: 42px; color: var(--muted); font-size: .82rem; }
+    .social-icons { display: flex; gap: 9px; }
+    .social-icons a {
+      width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line);
+      border-radius: 50%; color: #d7d9e7; font-size: .72rem; font-weight: 700; transition: .2s;
+    }
+    .social-icons a:hover { color: var(--cyan); border-color: var(--cyan); transform: translateY(-3px); }
+    .hero-visual { min-height: 430px; display: grid; place-items: center; position: relative; }
+    .orb {
+      width: min(360px, 75vw); aspect-ratio: 1; border-radius: 50%; position: absolute;
+      background: radial-gradient(circle at 35% 30%, rgba(232,255,42,.65), rgba(232,255,42,.18) 35%, rgba(232,255,42,.07) 58%, transparent 70%);
+      filter: blur(3px); animation: float 7s ease-in-out infinite;
+    }
+    .orbit { position: absolute; width: 390px; max-width: 95%; aspect-ratio: 1; border: 1px solid rgba(175,155,255,.25); border-radius: 50%; transform: rotate(-22deg) scaleY(.48); }
+    .orbit::after { content: ""; position: absolute; width: 11px; height: 11px; background: var(--cyan); border-radius: 50%; top: 18%; left: 14%; box-shadow: 0 0 20px var(--cyan); }
+    .code-card { width: min(390px, 100%); position: relative; padding: 20px; transform: rotate(3deg); animation: float 6s ease-in-out infinite reverse; }
+    .code-top { display: flex; gap: 6px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #ff6f91; }
+    .dot:nth-child(2) { background: #ffc56e; } .dot:nth-child(3) { background: #63dfad; }
+    .code-label { margin-left: auto; color: #737c98; font: .68rem "Space Grotesk"; }
+    .code-lines { padding: 20px 4px 7px; font: .83rem/2 "Space Grotesk", monospace; color: #b7bfd8; }
+    .code-lines .purple { color: #e8ff2a; } .code-lines .cyan { color: #f6ff9e; } .code-lines .green { color: #9be7ba; }
+    .code-indent { padding-left: 22px; }
+    .floating-tag {
+      position: absolute; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px;
+      background: rgba(18,18,18,.9); color: #d9dced; font: 600 .75rem "Space Grotesk";
+      box-shadow: 0 10px 30px rgba(0,0,0,.2);
+    }
+    .tag-html { top: 12%; right: 2%; color: #ffad85; }
+    .tag-css { bottom: 18%; left: 0; color: #8bc7ff; }
+    .tag-js { bottom: 8%; right: 5%; color: #f5dc83; }
+    .scroll-hint { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); color: #6f7489; font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 65px; align-items: center; }
+    .about-art { min-height: 330px; display: grid; place-items: center; position: relative; overflow: hidden; }
+    .about-monogram { font: 700 clamp(7rem, 18vw, 12rem)/1 "Space Grotesk"; letter-spacing: -.12em; color: transparent; -webkit-text-stroke: 1px rgba(232,255,42,.7); text-shadow: 0 0 50px rgba(232,255,42,.2); }
+    .about-art::before, .about-art::after { content: ""; position: absolute; width: 180px; height: 180px; border: 1px solid rgba(232,255,42,.22); border-radius: 50%; }
+    .about-art::after { width: 260px; height: 260px; border-color: rgba(232,255,42,.2); }
+    .about-copy p { color: var(--muted); margin: 0 0 17px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 30px; }
+    .stat { padding: 17px; border: 1px solid var(--line); border-radius: 15px; background: rgba(255,255,255,.025); }
+    .stat strong { display: block; font: 700 1.4rem "Space Grotesk"; color: var(--cyan); }
+    .stat span { color: var(--muted); font-size: .72rem; }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .skill-card { padding: 27px; transition: transform .25s, border-color .25s; }
+    .skill-card:hover { transform: translateY(-7px); border-color: rgba(232,255,42,.55); }
+    .skill-icon { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 15px; margin-bottom: 22px; font: 700 1.2rem "Space Grotesk"; }
+    .html-icon { color: #ff9b76; background: rgba(255,120,80,.12); }
+    .css-icon { color: #78baff; background: rgba(75,145,255,.12); }
+    .js-icon { color: #f7dc75; background: rgba(247,220,117,.12); }
+    .skill-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .skill-card p { color: var(--muted); font-size: .88rem; min-height: 58px; }
+    .skill-level { height: 5px; border-radius: 99px; background: rgba(255,255,255,.08); margin-top: 22px; overflow: hidden; }
+    .skill-level span { display: block; height: 100%; width: var(--level); border-radius: inherit; background: linear-gradient(90deg, var(--purple), var(--cyan)); }
+
+    /* Projects */
+    .project-toolbar { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 24px; }
+    .filter-btn { border: 1px solid var(--line); background: transparent; color: var(--muted); padding: 8px 15px; border-radius: 999px; font-size: .8rem; transition: .2s; }
+    .filter-btn.active, .filter-btn:hover { color: var(--text); border-color: rgba(232,255,42,.65); background: rgba(232,255,42,.1); }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 19px; }
+    .project-card { overflow: hidden; transition: transform .25s, border-color .25s; }
+    .project-card:hover { transform: translateY(-6px); border-color: rgba(232,255,42,.4); }
+    .project-preview { min-height: 225px; display: grid; place-items: center; position: relative; overflow: hidden; background: linear-gradient(135deg, rgba(232,255,42,.22), rgba(232,255,42,.1)); }
+    .project-preview::before { content: ""; position: absolute; width: 240px; height: 240px; border-radius: 50%; background: rgba(232,255,42,.2); filter: blur(40px); }
+    .mock-window { position: relative; width: 75%; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: rgba(9,12,23,.85); box-shadow: 0 20px 45px rgba(0,0,0,.3); transform: rotate(-3deg); }
+    .mock-bar { height: 8px; width: 42%; background: rgba(255,255,255,.12); border-radius: 8px; margin: 4px 0 13px; }
+    .mock-blocks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mock-blocks span { height: 50px; border-radius: 6px; background: linear-gradient(135deg, rgba(232,255,42,.45), rgba(232,255,42,.18)); }
+    .mock-blocks span:first-child { grid-row: span 2; height: 108px; }
+    .project-info { padding: 22px; }
+    .project-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--cyan); font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; }
+    .project-info h3 { font-size: 1.25rem; margin: 10px 0 7px; }
+    .project-info p { color: var(--muted); font-size: .86rem; }
+    .project-links { display: flex; gap: 17px; margin-top: 17px; }
+    .project-links a { color: #e8ff2a; font-size: .8rem; font-weight: 700; }
+    .project-links a:hover { color: var(--cyan); }
+    .project-card[hidden] { display: none; }
+
+    /* Contact */
+    .contact-wrap { display: grid; grid-template-columns: .85fr 1.15fr; gap: 35px; }
+    .contact-intro p { color: var(--muted); margin: 16px 0 26px; }
+    .contact-detail { display: flex; align-items: center; gap: 13px; margin: 17px 0; color: #d9dced; font-size: .88rem; }
+    .contact-detail span { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; color: var(--cyan); }
+    .contact-form { padding: 28px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; color: #d8dced; font-size: .78rem; margin-bottom: 7px; }
+    .field input, .field textarea {
+      width: 100%; border: 1px solid var(--line); outline: none; border-radius: 12px;
+      background: rgba(5,7,14,.55); color: var(--text); padding: 13px 14px; transition: border-color .2s, box-shadow .2s;
+    }
+    .field input:focus, .field textarea:focus { border-color: rgba(232,255,42,.65); box-shadow: 0 0 0 3px rgba(232,255,42,.08); }
+    .field textarea { resize: vertical; min-height: 130px; }
+    .form-note { color: var(--muted); font-size: .72rem; margin-top: 12px; }
+    .form-status { color: var(--cyan); font-size: .82rem; margin-top: 12px; min-height: 22px; }
+
+    footer { border-top: 1px solid var(--line); padding: 27px 0; color: var(--muted); font-size: .78rem; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+    .back-top { color: var(--cyan); }
+
+    /* Motion */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-15px) rotate(2deg); } }
+
+    @media (max-width: 850px) {
+      .hero-grid, .about-grid, .contact-wrap { grid-template-columns: 1fr; }
+      .hero { min-height: auto; padding-top: 135px; }
+      .hero-visual { min-height: 390px; margin-top: 10px; }
+      .about-art { min-height: 260px; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { gap: 18px; }
+    }
+    @media (max-width: 650px) {
+      .container { width: min(100% - 30px, var(--max)); }
+      .section { padding: 75px 0; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        position: absolute; top: 76px; left: 15px; right: 15px; display: none; flex-direction: column;
+        align-items: stretch; gap: 0; padding: 10px; border: 1px solid var(--line); border-radius: 17px;
+        background: rgba(12,15,27,.98); box-shadow: 0 18px 40px rgba(0,0,0,.35);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 13px; }
+      .nav-cta { text-align: center; margin-top: 5px; }
+      .hero h1 { font-size: clamp(3.2rem, 16vw, 5rem); }
+      .hero-visual { min-height: 330px; }
+      .code-card { width: min(340px, 94%); }
+      .tag-html { right: -1%; } .tag-css { left: -1%; }
+      .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+      .stat strong { font-size: 1.15rem; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .contact-form { padding: 20px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .scroll-hint { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    .about-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;border-radius:inherit}
+    .skill-card ul,.extra{padding-left:18px;color:var(--muted)}
+    a.contact-detail:hover strong{color:var(--cyan)}
+    .social-icons{flex-wrap:wrap}
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Navigation principale">
+      <a class="logo" href="#accueil" aria-label="Tchoulo, accueil">TCHOULO<span>.</span>DEV</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a class="nav-cta" href="#contact">Me contacter ↗</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="availability"><span class="pulse"></span> Disponible pour collaborations et travail à distance</div>
+          <p class="eyebrow">Bonjour, je suis</p>
+          <h1><span class="line">Tchoulo<span class="gradient-text">.</span></span><span class="line gradient-text">Développeur Web</span></h1>
+          <p class="hero-copy">Saintphard Wolson, développeur web indépendant et autodidacte basé en Haïti. Je crée des sites, des applications web, des bots WhatsApp et des jeux dans le navigateur.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projets">Découvrir mes projets <span>↗</span></a>
+            <a class="btn btn-secondary" href="#contact">Parlons de ton idée</a>
+          </div>
+          <div class="social-proof">
+            <span>Retrouve-moi sur</span>
+            <div class="social-icons">
+              <a href="https://github.com/saintphardwolson6-debug" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
+              <a href="https://x.com/mr_tchoulo" target="_blank" rel="noopener" aria-label="X">X</a>
+              <a href="https://instagram.com/mr_tchoulo" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+              <a href="https://www.threads.net/@mr_tchoulo" target="_blank" rel="noopener" aria-label="Threads">@</a>
+              <a href="https://www.tiktok.com/@wolson69" target="_blank" rel="noopener" aria-label="TikTok">TT</a>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual reveal" aria-label="Illustration de code">
+          <div class="orb"></div><div class="orbit"></div>
+          <div class="code-card glass">
+            <div class="code-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="code-label">tchoulo.js</span></div>
+            <div class="code-lines">
+              <div><span class="purple">const</span> developer = {</div>
+              <div class="code-indent">name: <span class="green">'Tchoulo'</span>,</div>
+              <div class="code-indent">role: <span class="green">'Web Developer'</span>,</div>
+              <div class="code-indent">skills: [</div>
+              <div class="code-indent">  <span class="cyan">'HTML'</span>, <span class="cyan">'CSS'</span>, <span class="cyan">'JavaScript'</span></div>
+              <div class="code-indent">],</div>
+              <div class="code-indent">mindset: <span class="green">'Keep building'</span></div>
+              <div>};</div>
+              <div><span class="purple">console</span>.log(developer);<span class="gradient-text">▌</span></div>
+            </div>
+          </div>
+          <span class="floating-tag tag-html">HTML5</span>
+          <span class="floating-tag tag-css">CSS3</span>
+          <span class="floating-tag tag-js">JS / ES6+</span>
+        </div>
+      </div>
+      <div class="scroll-hint">Défiler pour explorer ↓</div>
+    </section>
+
+    <section class="section" id="apropos">
+      <div class="container about-grid">
+        <div class="about-art glass reveal"><span class="about-monogram">T.</span><img src="https://cdn.phototourl.com/anon/2026-12-21-b245f800-bc7a-4df3-a9c9-d78e8416724e.jpg" alt="Saintphard Wolson" onerror="this.remove()"></div>
+        <div class="about-copy reveal">
+          <div class="section-heading">
+            <span class="eyebrow">À propos de moi</span>
+            <h2>Construire le web, <span class="gradient-text">une idée à la fois.</span></h2>
+          </div>
+          <p>Je suis Saintphard Wolson, alias Tchoulo. Autodidacte de niveau intermédiaire, je développe en solo des expériences numériques modernes, interactives et utiles au quotidien.</p>
+          <p>Je travaille surtout pour les communautés francophones et créolophones, avec une attention particulière au mobile, à la performance et à l'accessibilité. Langues : français et créole haïtien.</p>
+          <p>Ouvert aux collaborations, partenariats, propositions professionnelles et investissements.</p>
+          <p><strong>Building ideas into digital experiences.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+<div class="container"><div class="section-heading reveal"><h2>Ce que je peux créer</h2></div><div class="skills-grid">
+<article class="skill-card glass reveal"><h3>Sites web</h3><ul><li>Sites vitrines et portfolios</li><li>Landing pages créatives</li><li>Design responsive</li></ul></article>
+<article class="skill-card glass reveal"><h3>Applications web</h3><ul><li>Comptes et authentification</li><li>Bases de données et administration</li><li>API REST</li></ul></article>
+<article class="skill-card glass reveal"><h3>Bots WhatsApp</h3><ul><li>Gestion et modération de groupes</li><li>Protection contre les liens</li><li>Commandes et automatisations</li></ul></article>
+<article class="skill-card glass reveal"><h3>Jeux</h3><ul><li>Jeux JavaScript et 3D (Three.js)</li><li>Progression et récompenses</li><li>Adversaires IA</li></ul></article>
+</div></div></section>
+
+    <section class="section" id="competences">
+<div class="container"><div class="section-heading reveal"><h2>Compétences <span class="gradient-text">techniques</span></h2></div><div class="skills-grid">
+<article class="skill-card glass reveal"><h3>Front-end</h3><ul><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Tailwind CSS</li><li>Three.js</li></ul></article>
+<article class="skill-card glass reveal"><h3>Back-end et données</h3><ul><li>Node.js</li><li>Firebase (Auth, Storage)</li><li>Realtime Database</li><li>Cloud Firestore</li><li>API REST</li></ul></article>
+<article class="skill-card glass reveal"><h3>Intégrations</h3><ul><li>Baileys (WhatsApp)</li><li>Gemini AI</li><li>OAuth</li><li>Algolia</li><li>Typesense</li></ul></article>
+<article class="skill-card glass reveal"><h3>Déploiement et mobile</h3><ul><li>GitHub Actions</li><li>Capacitor</li><li>Vercel</li><li>EdgeOne</li><li>Bot-hosting.net</li></ul></article>
+</div></div></section>
+
+    <section class="section" id="projets">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Sélection de travaux</span>
+          <h2>Des idées qui deviennent <span class="gradient-text">des projets.</span></h2>
+          <p>Mes projets principaux, en ligne.</p>
+        </div>
+        <div class="project-toolbar reveal" role="group" aria-label="Filtrer les projets">
+          <button class="filter-btn active" data-filter="all">Tous</button>
+          <button class="filter-btn" data-filter="web">Applications web</button>
+          <button class="filter-btn" data-filter="bot">Bots</button>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card glass reveal" data-category="web">
+            <div class="project-preview"><div class="mock-window"><div class="mock-bar"></div><div class="mock-blocks"><span></span><span></span><span></span></div></div></div>
+            <div class="project-info"><div class="project-meta"><span>Application web</span></div><h3>KontakEchanj</h3><p>Échange de contacts WhatsApp par campagne, lien ou QR code, avec export VCF et CSV.</p>
+              <div class="project-links"><a href="https://kontakechanj.edgeone.dev/" target="_blank" rel="noopener">Voir le projet ↗</a></div></div>
+          </article>
+          <article class="project-card glass reveal" data-category="bot">
+            <div class="project-preview"><div class="mock-window"><div class="mock-bar"></div><div class="mock-blocks"><span></span><span></span><span></span></div></div></div>
+            <div class="project-info"><div class="project-meta"><span>Bot WhatsApp</span></div><h3>Prince Bot</h3><p>Bot modulaire : connexion par code de pairage, gestion et modération des groupes, protection contre les liens.</p>
+              <div class="project-links"><a href="https://tchoulo.de5.net" target="_blank" rel="noopener">Voir le projet ↗</a></div></div>
+          </article>
+          <article class="project-card glass reveal" data-category="web">
+            <div class="project-preview"><div class="mock-window"><div class="mock-bar"></div><div class="mock-blocks"><span></span><span></span><span></span></div></div></div>
+            <div class="project-info"><div class="project-meta"><span>Plateforme gaming</span></div><h3>TPAY</h3><p>Portefeuille et recharges de jeux avec Natcash, sans carte bancaire, avec centre d’administration.</p>
+              <div class="project-links"><a href="https://tpaygaming.edgeone.dev/" target="_blank" rel="noopener">Voir le projet ↗</a></div></div>
+          </article>
+          </div>
+        <h3>Autres réalisations</h3>
+        <ul class="extra"><li><strong>REVISIO</strong> : coach scolaire IA qui génère un programme de révision sur 7 jours.</li><li><strong>Cyber Kart Racing</strong> : course 3D à 4 pilotes, avec objets et adversaires IA.</li></ul>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Entrons en contact</span>
+          <h2>Un projet en tête ? <span class="gradient-text">Échangeons.</span></h2>
+          <p>Une question, une idée ou une collaboration à imaginer ? Tu peux m'envoyer un message.</p>
+        </div>
+        <div class="contact-wrap">
+          <div class="contact-intro reveal">
+            <h3>Créons quelque chose d'utile.</h3>
+            <p>Je suis toujours intéressé par les nouvelles idées, les projets d'apprentissage et les occasions de progresser.</p>
+            <a class="contact-detail" href="mailto:saintphard.wolson6@gmail.com"><span>✉</span><div><small>E-mail</small><br><strong>saintphard.wolson6@gmail.com</strong></div></a>
+            <a class="contact-detail" href="https://wa.me/50938616770" target="_blank" rel="noopener"><span>✆</span><div><small>WhatsApp</small><br><strong>+509 3861 6770</strong></div></a>
+            <div class="contact-detail"><span>⌖</span><div><small>Localisation</small><br><strong>Haïti</strong></div></div>
+          </div>
+          <form class="contact-form glass reveal" id="contactForm">
+            <div class="form-row">
+              <div class="field"><label for="name">Ton nom</label><input id="name" name="name" autocomplete="name" placeholder="Ex. Alex" required></div>
+              <div class="field"><label for="email">Ton e-mail</label><input id="email" name="email" type="email" autocomplete="email" placeholder="alex@email.com" required></div>
+            </div>
+            <div class="field"><label for="subject">Sujet</label><input id="subject" name="subject" placeholder="Parlons de ton projet" required></div>
+            <div class="field"><label for="message">Ton message</label><textarea id="message" name="message" placeholder="Écris ton message ici..." required></textarea></div>
+            <button class="btn btn-primary" type="submit">Préparer le message ↗</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            <p class="form-note">Le formulaire ouvre ton application e-mail.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="logo" href="#accueil">TCHOULO<span>.</span>DEV</a>
+      <p>© <span id="year"></span> Tchoulo. Créé avec passion et du code.</p>
+      <a class="back-top" href="#accueil">Retour en haut ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const CONTACT_EMAIL = "saintphard.wolson6@gmail.com";
+
+    // Menu mobile
+    const menuToggle = document.querySelector("#menuToggle");
+    const navLinks = document.querySelector("#navLinks");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Fermer le menu" : "Ouvrir le menu");
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // Barre de navigation au défilement
+    const header = document.querySelector(".site-header");
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 20);
+    }, { passive: true });
+
+    // Apparition progressive des éléments
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+    // Filtrage des projets
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        const filter = button.dataset.filter;
+        projectCards.forEach(card => {
+          card.hidden = filter !== "all" && card.dataset.category !== filter;
+        });
+      });
+    });
+
+    // Formulaire : prépare un e-mail dans l'application de messagerie.
+    document.querySelector("#contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const subject = encodeURIComponent(data.get("subject"));
+      const body = encodeURIComponent(
+        `Nom : ${data.get("name")}\nE-mail : ${data.get("email")}\n\n${data.get("message")}`
+      );
+      document.querySelector("#formStatus").textContent = "Ton application e-mail va s'ouvrir.";
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    });
+
+    // Année automatique
+    document.querySelector("#year").textContent = new Date().getFullYear();
+
+    // Lien de navigation actif selon la section visible
+    const sections = document.querySelectorAll("main section[id]");
+    const navAnchors = document.querySelectorAll(".nav-links a[href^='#']");
+    const activeObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navAnchors.forEach(anchor => {
+            anchor.classList.toggle("active", anchor.getAttribute("href") === `#${entry.target.id}`);
+          });
+        }
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    sections.forEach(section => activeObserver.observe(section));
+  </script>
+</body>
+</html>
